@@ -17,9 +17,6 @@ services:
       - DB_USER=${DB_USER:?}
       - DB_PASSWORD=${DB_PASSWORD:?}
       - DB_DATABASE=${DB_DATABASE:?}
-    # volumes:
-    # - ./auth-api:/app
-    # - /app/node_modules
     depends_on:
       postgres:
         condition: service_healthy
@@ -55,6 +52,8 @@ networks:
     driver: bridge
     internal: true
   api-network:
+    external: true
+  monitoring-network:
     external: true
 
 volumes:

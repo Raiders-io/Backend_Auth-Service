@@ -22,9 +22,13 @@ create_env()
 		# mv .env .env.backup
 	fi
 
-	npm ci >/dev/null
+	echo "Creating .env from scratch"
 	cp .env.example .env
-	node ace generate:key
+}
+
+configure_app_key()
+{
+	sed -i "s|^\(APP_KEY=\).*|\1$(openssl rand -base64 32 | tr -dc '[:alnum:]' | head -c 32)|" ./.env
 }
 
 configure_postgres()
@@ -91,6 +95,7 @@ if [ "$HELP" = true ]; then
 fi
 
 create_env
+configure_app_key
 configure_postgres
 
 echo "Environment setup complete. Please review the .env file and make any necessary adjustments."
