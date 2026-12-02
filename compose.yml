@@ -1,10 +1,10 @@
 services:
-  auth-service:
+  auth-api:
     build:
       context: ./.
       target: production # production or dev
-    container_name: auth-service
-    image: auth-service:local
+    container_name: auth-api
+    image: auth-api:local
     environment:
       - PORT=3333
       - HOST=${HOST:?}
@@ -18,13 +18,13 @@ services:
       - DB_PASSWORD=${DB_PASSWORD:?}
       - DB_DATABASE=${DB_DATABASE:?}
     # volumes:
-    # - ./auth-service:/app
+    # - ./auth-api:/app
     # - /app/node_modules
     depends_on:
       postgres:
         condition: service_healthy
     ports:
-      - '3333:3333'
+      - "3333:3333"
     networks:
       - auth-backend
       - api-network
@@ -44,7 +44,7 @@ services:
     volumes:
       - deployments-db-data:/var/lib/postgresql/18/docker
     healthcheck:
-      test: ['CMD-SHELL', 'pg_isready -U ${DB_USER} -d ${DB_DATABASE}']
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_DATABASE}"]
       interval: 5s
       timeout: 5s
       retries: 10
