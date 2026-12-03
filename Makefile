@@ -52,7 +52,10 @@ down-v:
 	@$(COMPOSE) down -v --remove-orphans
 
 list:
-	@docker ps --filter label=com.docker.compose.project=$(PROJECT)
+	@printf '$(INFO)==> Project images$(RESET)\n'
+	@$(COMPOSE) images
+	@printf '$(INFO)==> Project containers$(RESET)\n'
+	@$(COMPOSE) ps -a
 
 
 status:
