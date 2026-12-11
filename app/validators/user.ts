@@ -3,7 +3,17 @@ import vine from '@vinejs/vine'
 /**
  * Shared rules for email and password.
  */
-const email = () => vine.string().email().maxLength(254)
+const email = () =>
+  vine.string().minLength(5).maxLength(254).trim().email().normalizeEmail({
+    all_lowercase: true,
+    gmail_remove_dots: true,
+    gmail_remove_subaddress: true,
+    gmail_convert_googlemaildotcom: true,
+    icloud_remove_subaddress: true,
+    yahoo_remove_subaddress: true,
+    outlookdotcom_remove_subaddress: true,
+    yandex_convert_yandexru: true,
+  })
 const password = () => vine.string().minLength(8).maxLength(32)
 
 /**
@@ -11,7 +21,7 @@ const password = () => vine.string().minLength(8).maxLength(32)
  */
 export const signupValidator = vine.create({
   email: email().unique({ table: 'users', column: 'email' }),
-  password: password(),
+  password: password().notSameAs('email'),
   passwordConfirmation: password().sameAs('password'),
 })
 
